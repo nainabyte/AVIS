@@ -52,12 +52,17 @@ def analyze_file_preview(file: UploadFile):
         
         if file_extension == 'csv':
             df = pd.read_csv(temp_path)
-        elif file_extension in ['xlsx', 'xls']:
-            df = pd.read_excel(temp_path)
+        elif file_extension in ['xlsx']:
+            df = pd.read_excel(temp_path, engine='openpyxl')
+        elif file_extension in ['xls']:
+            df = pd.read_excel(temp_path, engine='xlrd')
         elif file_extension == 'json':
             df = pd.read_json(temp_path)
         elif file_extension == 'xml':
-            df = pd.read_xml(temp_path)
+            try:
+                df = pd.read_xml(temp_path, parser='etree')
+            except Exception as e:
+                raise HTTPException(status_code=400, detail=f"Invalid XML File: {str(e)}")
         else:
             raise HTTPException(status_code=400, detail="Unsupported file format")
             
@@ -98,12 +103,18 @@ def process_uploaded_file(file: UploadFile, session: Session) -> Dataset:
     try:
         if file_extension == 'csv':
             df = pd.read_csv(file_location)
-        elif file_extension in ['xlsx', 'xls']:
-            df = pd.read_excel(file_location)
+        elif file_extension == 'xlsx':
+            df = pd.read_excel(file_location, engine='openpyxl')
+        elif file_extension == 'xls':
+            df = pd.read_excel(file_location, engine='xlrd')
         elif file_extension == 'json':
             df = pd.read_json(file_location)
         elif file_extension == 'xml':
-            df = pd.read_xml(file_location)
+            try:
+                df = pd.read_xml(file_location, parser='etree')
+            except Exception as e:
+                os.remove(file_location)
+                raise HTTPException(status_code=400, detail=f"Invalid XML File: {str(e)}")
         else:
             os.remove(file_location)
             raise HTTPException(status_code=400, detail="Unsupported file format")

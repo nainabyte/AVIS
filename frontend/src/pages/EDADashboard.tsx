@@ -58,7 +58,7 @@ const EDADashboard: React.FC<EDADashboardProps> = ({ datasetId }) => {
 
     return (
         <div className="space-y-8 mt-6">
-            <h2 className="text-2xl font-bold text-slate-800">Automated Data Analysis</h2>
+            <h2 className="text-2xl font-bold text-avis-text-primary">Automated Data Analysis</h2>
 
             {summary && (
                 <SummaryStats

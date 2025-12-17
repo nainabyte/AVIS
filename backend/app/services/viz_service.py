@@ -17,7 +17,7 @@ def get_chart_data(dataset_id: int, x_col: str, chart_type: str, y_col: str = No
     MAX_POINTS = 1000
     
     try:
-        data = []
+        traces = []
         if chart_type == 'scatter':
             if not y_col:
                 raise HTTPException(status_code=400, detail="Scatter plot requires Y column")
@@ -27,7 +27,13 @@ def get_chart_data(dataset_id: int, x_col: str, chart_type: str, y_col: str = No
             if len(plot_df) > MAX_POINTS:
                 plot_df = plot_df.sample(MAX_POINTS)
             
-            data = plot_df.to_dict(orient='records')
+            traces.append({
+                "x": plot_df[x_col].tolist(),
+                "y": plot_df[y_col].tolist(),
+                "type": "scatter",
+                "mode": "markers",
+                "marker": {"color": "#6366f1"}
+            })
             
         elif chart_type in ['bar', 'line', 'area']:
             if y_col:
@@ -38,6 +44,7 @@ def get_chart_data(dataset_id: int, x_col: str, chart_type: str, y_col: str = No
                 else:
                     # Count
                     grouped = df.groupby([x_col, y_col]).size().reset_index(name='count')
+                    # For complex grouping, maybe just simple count is safer for now
             else:
                 # Count by X
                 grouped = df[x_col].value_counts().reset_index()
@@ -50,14 +57,30 @@ def get_chart_data(dataset_id: int, x_col: str, chart_type: str, y_col: str = No
             else:
                  grouped = grouped.head(50) # Limit categories
             
-            data = grouped.to_dict(orient='records')
+            trace_type = chart_type
+            if chart_type == 'area': trace_type = 'scatter'; fill = 'tozeroy'
+            else: fill = None
+
+            traces.append({
+                "x": grouped[x_col].tolist(),
+                "y": grouped[y_col].tolist(),
+                "type": trace_type,
+                "fill": fill,
+                "marker": {"color": "#6366f1"}
+            })
 
         elif chart_type == 'pie':
             # Count by X
             grouped = df[x_col].value_counts().reset_index()
             grouped.columns = [x_col, 'count']
             grouped = grouped.head(10) # Top 10 for pie
-            data = grouped.to_dict(orient='records')
+            
+            traces.append({
+                "labels": grouped[x_col].tolist(),
+                "values": grouped['count'].tolist(),
+                "type": "pie",
+                "marker": {"colors": ["#6366f1", "#8b5cf6", "#d946ef", "#ec4899", "#f43f5e"]}
+            })
             y_col = 'count' # implicit
 
         elif chart_type == 'histogram':
@@ -65,10 +88,15 @@ def get_chart_data(dataset_id: int, x_col: str, chart_type: str, y_col: str = No
              plot_df = df[[x_col]].dropna()
              if len(plot_df) > MAX_POINTS:
                 plot_df = plot_df.sample(MAX_POINTS)
-             data = plot_df.to_dict(orient='records')
+             
+             traces.append({
+                 "x": plot_df[x_col].tolist(),
+                 "type": "histogram",
+                 "marker": {"color": "#6366f1"}
+             })
 
         return {
-            "data": data,
+            "data": traces,
             "layout": {
                 "title": f"{chart_type.title()} Chart of {x_col}" + (f" vs {y_col}" if y_col else ""),
                 "xaxis": {"title": x_col},

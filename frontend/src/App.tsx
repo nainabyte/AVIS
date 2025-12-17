@@ -7,7 +7,9 @@ import DashboardHome from './pages/DashboardHome';
 import DatasetsPage from './pages/DatasetsPage';
 import EDADashboard from './pages/EDADashboard';
 import VisualizationDashboard from './pages/VisualizationDashboard';
+import ForecastDashboard from './pages/ForecastDashboard';
 import InsightsDashboard from './pages/InsightsDashboard';
+import ChatDashboard from './pages/ChatDashboard';
 import DashboardBuilderPage from './pages/DashboardBuilderPage';
 import AuthPage from './pages/AuthPage';
 
@@ -38,7 +40,9 @@ function App() {
           {/* Replaced AnalyticsPage with DashboardBuilderPage */}
           <Route path="analytics" element={<DashboardBuilderPage />} />
           <Route path="builder" element={<DashboardBuilderPage />} />
+          <Route path="forecast" element={<ForecastDashboardWrapper />} />
           <Route path="insights" element={<InsightsDashboardWrapper />} />
+          <Route path="chat" element={<ChatDashboardWrapper />} />
         </Route>
       </Routes>
     </BrowserRouter>
@@ -58,9 +62,19 @@ const VisualizationDashboardWrapper = () => {
   return <VisualizationDashboard datasetId={Number(id)} />;
 };
 
+const ForecastDashboardWrapper = () => {
+  const { id } = useParams<{ id: string }>();
+  return <ForecastDashboard datasetId={Number(id)} />;
+};
+
 const InsightsDashboardWrapper = () => {
   const { id } = useParams<{ id: string }>();
   return <InsightsDashboard datasetId={Number(id)} />;
+};
+
+const ChatDashboardWrapper = () => {
+  const { id } = useParams<{ id: string }>();
+  return <ChatDashboard datasetId={Number(id)} />;
 };
 
 

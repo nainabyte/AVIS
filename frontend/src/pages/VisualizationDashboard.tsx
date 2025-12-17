@@ -111,15 +111,15 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({ dataset
     return (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-6">
             <div className="lg:col-span-3 space-y-6">
-                <h2 className="text-2xl font-bold text-slate-800">Visual Analytics</h2>
+                <h2 className="text-2xl font-bold text-avis-text-primary">Visual Analytics</h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-avis-secondary p-6 rounded-lg shadow-sm border border-avis-border">
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">Chart Type</label>
+                        <label className="block text-sm font-medium text-avis-text-secondary mb-2">Chart Type</label>
                         <select
                             value={chartType}
                             onChange={(e) => setChartType(e.target.value)}
-                            className="w-full p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                            className="w-full p-2 bg-avis-primary text-avis-text-primary border border-avis-border rounded-md focus:ring-2 focus:ring-avis-accent-indigo outline-none"
                         >
                             <option value="bar">Bar Chart</option>
                             <option value="pie">Pie Chart</option>
@@ -129,22 +129,22 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({ dataset
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">X Axis</label>
+                        <label className="block text-sm font-medium text-avis-text-secondary mb-2">X Axis</label>
                         <select
                             value={xColumn}
                             onChange={(e) => setXColumn(e.target.value)}
-                            className="w-full p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                            className="w-full p-2 bg-avis-primary text-avis-text-primary border border-avis-border rounded-md focus:ring-2 focus:ring-avis-accent-indigo outline-none"
                         >
                             {columns.map(c => <option key={c} value={c}>{c}</option>)}
                         </select>
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">Y Axis {chartType === 'pie' && '(Ignored)'}</label>
+                        <label className="block text-sm font-medium text-avis-text-secondary mb-2">Y Axis {chartType === 'pie' && '(Ignored)'}</label>
                         <select
                             value={yColumn}
                             onChange={(e) => setYColumn(e.target.value)}
-                            className="w-full p-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                            className="w-full p-2 bg-avis-primary text-avis-text-primary border border-avis-border rounded-md focus:ring-2 focus:ring-avis-accent-indigo outline-none"
                             disabled={chartType === 'pie'}
                         >
                             <option value="">(None - Count Frequency)</option>
@@ -153,9 +153,9 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({ dataset
                     </div>
                 </div>
 
-                <div className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 min-h-[500px] flex items-center justify-center relative">
+                <div className="bg-avis-secondary p-4 rounded-lg shadow-sm border border-avis-border min-h-[500px] flex items-center justify-center relative">
                     {loading ? (
-                        <div className="flex flex-col items-center text-slate-500">
+                        <div className="flex flex-col items-center text-avis-text-secondary">
                             <Loader2 className="w-10 h-10 animate-spin mb-2" />
                             <p>Generating visualization...</p>
                         </div>
@@ -169,29 +169,32 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({ dataset
                                 autosize: true,
                                 width: undefined,
                                 height: 500,
-                                margin: { l: 50, r: 50, b: 50, t: 50, pad: 4 }
+                                margin: { l: 50, r: 50, b: 50, t: 50, pad: 4 },
+                                paper_bgcolor: 'rgba(0,0,0,0)',
+                                plot_bgcolor: 'rgba(0,0,0,0)',
+                                font: { color: '#e2e8f0' }
                             }}
                             style={{ width: '100%', height: '100%' }}
                             useResizeHandler={true}
                             config={{ responsive: true }}
                         />
                     ) : (
-                        <p className="text-slate-400">Select parameters to visualize</p>
+                        <p className="text-avis-text-secondary/50">Select parameters to visualize</p>
                     )}
                 </div>
 
-                <div className="bg-white p-4 rounded-lg shadow-sm border border-slate-200 flex items-center space-x-4">
+                <div className="bg-avis-secondary p-4 rounded-lg shadow-sm border border-avis-border flex items-center space-x-4">
                     <input
                         type="text"
                         placeholder="Name this view..."
                         value={dashboardName}
                         onChange={(e) => setDashboardName(e.target.value)}
-                        className="flex-1 p-2 border border-slate-300 rounded-md"
+                        className="flex-1 p-2 bg-avis-primary text-avis-text-primary border border-avis-border rounded-md focus:outline-none focus:border-avis-accent-indigo"
                     />
                     <button
                         onClick={handleSaveDashboard}
                         disabled={!dashboardName || isSaving}
-                        className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50"
+                        className="flex items-center px-4 py-2 bg-avis-accent-indigo text-white rounded-md hover:bg-indigo-600 disabled:opacity-50"
                     >
                         {isSaving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
                         Save View
@@ -199,28 +202,28 @@ const VisualizationDashboard: React.FC<VisualizationDashboardProps> = ({ dataset
                 </div>
             </div>
 
-            <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200 h-fit">
-                <h3 className="font-semibold text-slate-800 mb-4 flex items-center">
+            <div className="bg-avis-secondary p-6 rounded-lg shadow-sm border border-avis-border h-fit">
+                <h3 className="font-semibold text-avis-text-primary mb-4 flex items-center">
                     <Layout className="w-4 h-4 mr-2" />
                     Saved Views
                 </h3>
                 <div className="space-y-3">
                     {dashboards.length === 0 ? (
-                        <p className="text-sm text-slate-400">No saved views yet.</p>
+                        <p className="text-sm text-avis-text-secondary">No saved views yet.</p>
                     ) : (
                         dashboards.map(dash => (
                             <div
                                 key={dash.id}
                                 onClick={() => handleLoadDashboard(dash)}
-                                className="group p-3 border border-slate-100 rounded-md hover:bg-blue-50 hover:border-blue-200 cursor-pointer transition-all flex justify-between items-center"
+                                className="group p-3 border border-avis-border rounded-md hover:bg-avis-primary hover:border-avis-accent-indigo cursor-pointer transition-all flex justify-between items-center"
                             >
                                 <div>
-                                    <p className="font-medium text-slate-700 text-sm group-hover:text-blue-700">{dash.name}</p>
-                                    <p className="text-xs text-slate-400">{new Date(dash.created_at).toLocaleDateString()}</p>
+                                    <p className="font-medium text-avis-text-primary text-sm group-hover:text-avis-accent-indigo">{dash.name}</p>
+                                    <p className="text-xs text-avis-text-secondary">{new Date(dash.created_at).toLocaleDateString()}</p>
                                 </div>
                                 <button
                                     onClick={(e) => handleDeleteDashboard(dash.id, e)}
-                                    className="text-slate-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                                    className="text-avis-text-secondary hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
                                 >
                                     <Trash2 className="w-4 h-4" />
                                 </button>

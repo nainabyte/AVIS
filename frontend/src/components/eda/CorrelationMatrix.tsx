@@ -14,17 +14,17 @@ const CorrelationMatrix: React.FC<CorrelationMatrixProps> = ({ data }) => {
 
     // Let's use a nice colored Table for simplicity and precision
     return (
-        <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden overflow-x-auto">
-            <div className="px-6 py-4 border-b border-slate-200">
-                <h3 className="font-semibold text-slate-800">Pearson Correlation Matrix</h3>
+        <div className="bg-avis-secondary rounded-lg shadow-sm border border-avis-border overflow-hidden overflow-x-auto">
+            <div className="px-6 py-4 border-b border-avis-border">
+                <h3 className="font-semibold text-avis-text-primary">Pearson Correlation Matrix</h3>
             </div>
             <div className="p-6">
                 <table className="w-full text-sm text-center border-collapse">
                     <thead>
                         <tr>
-                            <th className="p-2 border border-slate-100 bg-slate-50"></th>
+                            <th className="p-2 border border-avis-border bg-avis-primary"></th>
                             {columns.map(col => (
-                                <th key={col} className="p-2 border border-slate-100 bg-slate-50 font-semibold text-slate-600 transform -rotate-45 origin-bottom-left h-24 align-bottom">
+                                <th key={col} className="p-2 border border-avis-border bg-avis-primary font-semibold text-avis-text-secondary transform -rotate-45 origin-bottom-left h-24 align-bottom">
                                     {col}
                                 </th>
                             ))}
@@ -33,24 +33,24 @@ const CorrelationMatrix: React.FC<CorrelationMatrixProps> = ({ data }) => {
                     <tbody>
                         {data.map((row) => (
                             <tr key={row.column}>
-                                <th className="p-2 border border-slate-100 bg-slate-50 font-semibold text-slate-600 text-left">{row.column}</th>
+                                <th className="p-2 border border-avis-border bg-avis-primary font-semibold text-avis-text-secondary text-left">{row.column}</th>
                                 {columns.map((col) => {
                                     const val = row[col];
-                                    let bgClass = "bg-white";
-                                    let textClass = "text-slate-900";
+                                    let bgClass = "bg-avis-secondary";
+                                    let textClass = "text-avis-text-primary";
 
-                                    if (val === 1) bgClass = "bg-blue-600";
-                                    else if (val > 0.7) bgClass = "bg-blue-500";
-                                    else if (val > 0.4) bgClass = "bg-blue-300";
-                                    else if (val > 0) bgClass = "bg-blue-100";
-                                    else if (val < -0.7) bgClass = "bg-red-500";
-                                    else if (val < -0.4) bgClass = "bg-red-300";
-                                    else if (val < 0) bgClass = "bg-red-100";
+                                    if (val === 1) bgClass = "bg-avis-accent-indigo";
+                                    else if (val > 0.7) bgClass = "bg-indigo-500/80";
+                                    else if (val > 0.4) bgClass = "bg-indigo-500/50";
+                                    else if (val > 0) bgClass = "bg-indigo-500/20";
+                                    else if (val < -0.7) bgClass = "bg-red-500/80";
+                                    else if (val < -0.4) bgClass = "bg-red-500/50";
+                                    else if (val < 0) bgClass = "bg-red-500/20";
 
                                     if (Math.abs(val) > 0.5) textClass = "text-white";
 
                                     return (
-                                        <td key={`${row.column}-${col}`} className={`p-2 border border-slate-100 ${bgClass} ${textClass}`}>
+                                        <td key={`${row.column}-${col}`} className={`p-2 border border-avis-border ${bgClass} ${textClass}`}>
                                             {typeof val === 'number' ? val.toFixed(2) : '-'}
                                         </td>
                                     );

@@ -1,6 +1,7 @@
 import React from 'react';
-import { FileText, Eye, Trash2, Calendar } from 'lucide-react';
+import { FileText, Eye, Trash2, Calendar, TrendingUp } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import type { Dataset } from '../types';
 
 interface DatasetCardProps {
@@ -35,6 +36,13 @@ const DatasetCard: React.FC<DatasetCardProps> = ({ dataset, onDelete, onPreview 
                     <FileText className="w-6 h-6 text-avis-accent-indigo" />
                 </div>
                 <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Link
+                        to={`/dashboard/${dataset.id}/forecast`}
+                        className="p-2 bg-avis-primary hover:bg-avis-accent-indigo hover:text-white text-avis-text-secondary rounded-lg transition-colors border border-avis-border"
+                        title="Forecast"
+                    >
+                        <TrendingUp className="w-4 h-4" />
+                    </Link>
                     <button
                         onClick={(e) => { e.stopPropagation(); onPreview(dataset.id); }}
                         className="p-2 bg-avis-primary hover:bg-avis-accent-indigo hover:text-white text-avis-text-secondary rounded-lg transition-colors border border-avis-border"

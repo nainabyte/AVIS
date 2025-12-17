@@ -66,27 +66,27 @@ const InsightsDashboard: React.FC<InsightsDashboardProps> = ({ datasetId }) => {
 
     return (
         <div className="space-y-8 mt-6">
-            <h2 className="text-2xl font-bold text-slate-800">Automated AI Insights</h2>
+            <h2 className="text-2xl font-bold text-avis-text-primary">Automated AI Insights</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Recommendations Section */}
                 <div>
-                    <h3 className="font-semibold text-slate-700 mb-4 flex items-center">
-                        <AlertTriangle className="w-5 h-5 mr-2 text-blue-600" />
+                    <h3 className="font-semibold text-avis-text-primary mb-4 flex items-center">
+                        <AlertTriangle className="w-5 h-5 mr-2 text-avis-accent-indigo" />
                         Actionable Recommendations
                     </h3>
                     <div className="space-y-3">
                         {recommendations.length === 0 ? (
-                            <div className="p-4 bg-green-50 text-green-700 rounded-lg border border-green-100">
+                            <div className="p-4 bg-green-500/10 text-green-400 rounded-lg border border-green-500/20">
                                 No critical issues found. Data looks good!
                             </div>
                         ) : (
                             recommendations.map((item, idx) => (
-                                <div key={idx} className={`p-4 rounded-lg border flex items-start space-x-3 ${getBgColor(item.type, item.severity)}`}>
+                                <div key={idx} className={`p-4 rounded-lg border flex items-start space-x-3 ${item.severity === 'high' ? 'bg-red-500/10 border-red-500/20 text-red-200' : 'bg-avis-secondary border-avis-border text-avis-text-primary'}`}>
                                     <div className="mt-0.5">{getIcon(item.type, item.severity)}</div>
                                     <div>
-                                        <p className="font-semibold text-slate-800 text-sm">{item.column}</p>
-                                        <p className="text-sm text-slate-600">{item.message}</p>
+                                        <p className="font-semibold text-sm">{item.column}</p>
+                                        <p className="text-sm text-avis-text-secondary">{item.message}</p>
                                     </div>
                                 </div>
                             ))
@@ -96,20 +96,20 @@ const InsightsDashboard: React.FC<InsightsDashboardProps> = ({ datasetId }) => {
 
                 {/* Insights Section */}
                 <div>
-                    <h3 className="font-semibold text-slate-700 mb-4 flex items-center">
+                    <h3 className="font-semibold text-avis-text-primary mb-4 flex items-center">
                         <Lightbulb className="w-5 h-5 mr-2 text-amber-500" />
                         Data Insights
                     </h3>
                     <div className="space-y-3">
                         {dataInsights.length === 0 ? (
-                            <p className="text-slate-500">No specific patterns detected.</p>
+                            <p className="text-avis-text-secondary">No specific patterns detected.</p>
                         ) : (
                             dataInsights.map((item, idx) => (
-                                <div key={idx} className={`p-4 rounded-lg border flex items-start space-x-3 ${getBgColor(item.type, item.severity)}`}>
+                                <div key={idx} className={`p-4 rounded-lg border flex items-start space-x-3 bg-avis-secondary border-avis-border`}>
                                     <div className="mt-0.5">{getIcon(item.type, item.severity)}</div>
                                     <div>
-                                        <p className="font-semibold text-slate-800 text-sm">{item.column}</p>
-                                        <p className="text-sm text-slate-600">{item.message}</p>
+                                        <p className="font-semibold text-avis-text-primary text-sm">{item.column}</p>
+                                        <p className="text-sm text-avis-text-secondary">{item.message}</p>
                                     </div>
                                 </div>
                             ))

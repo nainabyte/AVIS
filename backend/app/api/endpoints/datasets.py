@@ -78,7 +78,7 @@ def preview_dataset(dataset_id: int, session: Session = Depends(get_session)):
             df = pd.read_json(dataset.filepath)
             df = df.head(100)
         elif dataset.file_type == 'xml':
-            df = pd.read_xml(dataset.filepath)
+            df = pd.read_xml(dataset.filepath, parser='etree')
             df = df.head(100)
         else:
             raise HTTPException(status_code=400, detail=f"Unsupported file type: {dataset.file_type}")
